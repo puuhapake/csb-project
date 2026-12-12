@@ -170,6 +170,23 @@ def change_password(request):
 
     return redirect("forum:login")
 
+# CSRF - to fix, remove the exempt decorator.
+@csrf_exempt
+def delete_post(request, post_id):
+    post = get_object_or_404(Post, id=post_id)
+
+    if not request.user.is_authenticated:
+        raise PermissionDenied
+
+#   A01:2021 CWE-639 Authorization Bypass Through User-Controlled Key
+#   Fix: check that the user owns the post on the backend
+
+#    if post.owner != request.user:
+#        raise PermissionDenied
+    
+    post.delete()
+    return redirect("forum:index")
+
 
 # A02:2021 CWE-261 Weak Encoding for Password
 # Fix in csbsite/settings.py
