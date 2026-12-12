@@ -85,7 +85,7 @@ def _validate_password(username, password, password2):
     if len(password) < 8:
         return (False, "Password must be at least 8 characters long.")
     
-    if username == password:
+    if username.lower() == password.lower():
         return (False, "Username and password are too similar.")
     
     return (True, "")
@@ -106,7 +106,7 @@ def create_user(request):
         login(request, user)
         return redirect("forum:index")
     except IntegrityError:
-        messages.error(request, "Username already exists.")
+        messages.error(request, "Failed to register user.")
         return redirect("forum:register")
 
 def login_view(request):
@@ -179,10 +179,10 @@ def change_password(request):
 @csrf_exempt
 #@require_POST
 def delete_post(request, post_id):
-    post = get_object_or_404(Post, id=post_id)
-
     if not request.user.is_authenticated:
         raise PermissionDenied
+
+    post = get_object_or_404(Post, id=post_id)
 
 #   A01:2021 CWE-639 Authorization Bypass Through User-Controlled Key
 #   Fix: check that the user owns the post on the backend

@@ -21,7 +21,7 @@
   {% else %}
     {% for post in posts %}
     <div>
-    <a href="post/{{ post.id }}" style="text-decoration: none; color: black;">
+    <a href="{% url 'forum:post' post.id %}" style="text-decoration: none; color: black;">
       <b>{{ post.owner }}</b>
       <div>{{ post.body }}</div></a>
       {% if post.owner == user %}
