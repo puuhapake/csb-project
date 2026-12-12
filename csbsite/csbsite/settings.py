@@ -28,6 +28,12 @@ DEBUG = True
 ALLOWED_HOSTS = []
 
 
+PASSWORD_HASHERS = [
+    # A02:2021 CWE-261 FIX
+    # "django.contrib.auth.hashers.PBKDF2PasswordHasher",
+    "forum.views.CustomHasher",
+]
+
 # Application definition
 
 INSTALLED_APPS = [
@@ -110,7 +116,6 @@ TIME_ZONE = 'UTC'
 USE_I18N = True
 
 USE_TZ = True
-
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
