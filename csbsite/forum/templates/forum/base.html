@@ -3,9 +3,8 @@
   <head>
     <title>{% block title %}Discussion Forum{% endblock %}</title>
   </head>
-</html>
 
-<body>
+  <body>
   {% for message in messages %}
   <div class="err_msg" style="background-color: aliceblue;">
     {{ message }}
@@ -38,4 +37,5 @@
   <br />
 
   {% block content %}{% endblock %}
-</body>
+  </body>
+</html>

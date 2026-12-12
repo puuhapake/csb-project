@@ -23,14 +23,13 @@
     <div>
     <a href="post/{{ post.id }}" style="text-decoration: none; color: black;">
       <b>{{ post.owner }}</b>
-      <div>{{ post.body }}</div>
+      <div>{{ post.body }}</div></a>
       {% if post.owner == user %}
         <form method="post" action="{% url 'forum:delete' post.id %}">
           {% csrf_token %}
           <input type="submit" id="delete-{{ post.id }}" value="Delete">
         </form>
       {% endif %}
-    </a>
     </div> <br />
     {% endfor %}
   {% endif %}

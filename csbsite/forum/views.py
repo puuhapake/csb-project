@@ -125,6 +125,7 @@ def auth_user(request):
     messages.error(request, "Incorrect credentials.")
     return redirect("forum:login")
 
+@require_POST
 def logout_user(request):
     logout(request)
     return redirect("forum:index")
