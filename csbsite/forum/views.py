@@ -45,11 +45,33 @@ def view_post(request, post_id):
 
     return render(request, "forum/post.html", context)
 
-def delete_post(request, post_id):
+def create_post(request):
+    content = request.POST.get("content")
+    if not content:
+        messages.error(request, "Post cannot be empty.")
+        return redirect("forum:index")
+
+    if not request.user.is_authenticated:
+        return redirect("forum:login")
+
     try:
-        post = Post.objects.get(pk=post_id)
-    except Post.DoesNotExist:
-        raise Http404("Post not found.")
+        post = Post(owner=request.user, body=content)
+        post.full_clean()
+        post.save()
+    except ValidationError:
+        messages.error(request, "Post is too long.")
+        return redirect("forum:index")
+
+    return redirect("forum:index")
+
+def register_page(request):
+    if request.user.is_authenticated:
+        messages.error(request, "You are already logged in!")
+        return redirect("forum:index")
+
+    context = { }
+    return render(request, "forum/register.html", context)
+
     
     context = {
         "post": post
