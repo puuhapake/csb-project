@@ -1,0 +1,16 @@
+{% extends "forum/base.html" %}
+
+{% block content %}
+  <form action="{% url 'forum:auth_user' %}" method="post">
+    {% csrf_token %}
+    <input type="text" id="username" name="username" required />
+    <label for="username">Username</label>
+    <br />
+
+    <input type="password" name="password" id="password" required />
+    <label for="password1">Password</label>
+    <br />
+       
+    <input type="submit" name="Log in" />
+  </form>
+{% endblock %}

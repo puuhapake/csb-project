@@ -1,9 +1,6 @@
-<!DOCTYPE html>
-<head>
-  <title>Forum &ndash; Index Page</title>
-</head>
+{% extends "forum/base.html" %}
 
-<body>
+{% block content %}
   <h2>Are you sure?</h2>
   Do you really want to delete {{ post.id }}: {{ post.body }}
-</body>
+{% endblock %}

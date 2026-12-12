@@ -1,9 +1,15 @@
-<!DOCTYPE html>
-<head>
-  <title>Viewing post {{ post.id }}</title>
-</head>
+{% extends "forum/base.html" %}
 
-<body>
-  <h2>Hello world!</h2>
-  Viewing post {{ post.id }}
-</body>
+{% block content %}
+  <h2>Post by {{ post.owner }}</h2>
+  <div class="post_content">
+    {{ post.body }}
+  </div> <br />
+
+  {% if user == post.owner %}
+    <form method="post" action="{% url 'forum:delete' post.id %}">
+      {% csrf_token %}
+      <input type="submit" id="delete-{{ post.id }}" value="Delete">
+    </form>
+  {% endif %}
+{% endblock %}

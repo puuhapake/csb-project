@@ -1,9 +1,37 @@
-<!DOCTYPE html>
-<head>
-  <title>Forum &ndash; Index Page</title>
-</head>
+{% extends "forum/base.html" %}
 
-<body>
-  <h2>Hello world!</h2>
-  
-</body>
+{% block content %}
+  <h2>Add a new post</h2>
+  <form action="{% url 'forum:create' %}" method="post">
+    {% csrf_token %}
+    <textarea name="content" id="post_content"></textarea>
+    <br /><input type="submit" value="Publish">
+  </form>
+
+  <h2>Search</h2>
+  <form method="get" action="{% url 'forum:index' %}">
+    <input type="text" name="q" value="{{ query }}">
+    <input type="submit" value="Search">
+  </form>
+
+  <h2>Posts</h2>
+
+  {% if not posts %}
+    <emph>No posts found.</emph>
+  {% else %}
+    {% for post in posts %}
+    <div>
+    <a href="post/{{ post.id }}" style="text-decoration: none; color: black;">
+      <b>{{ post.owner }}</b>
+      <div>{{ post.body }}</div>
+      {% if post.owner == user %}
+        <form method="post" action="{% url 'forum:delete' post.id %}">
+          {% csrf_token %}
+          <input type="submit" id="delete-{{ post.id }}" value="Delete">
+        </form>
+      {% endif %}
+    </a>
+    </div> <br />
+    {% endfor %}
+  {% endif %}
+{% endblock %}
