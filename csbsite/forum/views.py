@@ -1,5 +1,5 @@
 from django.shortcuts import get_object_or_404, get_list_or_404, redirect, render
-from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.csrf import csrf_exempt, require_POST
 from django.contrib import messages
 from django.contrib.auth import logout, authenticate, login
 from django.contrib.auth.models import User
@@ -170,8 +170,9 @@ def change_password(request):
 
     return redirect("forum:login")
 
-# CSRF - to fix, remove the exempt decorator.
+# CSRF - to fix, remove the exempt decorator and replace with require_POST.
 @csrf_exempt
+#@require_POST
 def delete_post(request, post_id):
     post = get_object_or_404(Post, id=post_id)
 

@@ -59,3 +59,4 @@ media/
 *.db
 *.pid
 tree.txt
+report.txt
