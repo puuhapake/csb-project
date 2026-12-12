@@ -72,11 +72,103 @@ def register_page(request):
     context = { }
     return render(request, "forum/register.html", context)
 
+# Password validation could be expanded upon.
+def _validate_password(username, password, password2):
+    if not username or not password or not password2:
+        return (False, "Please fill in all required fields.")
+
+    if password != password2:
+        return (False, "Passwords do not match.")
+
+    if len(password) < 8:
+        return (False, "Password must be at least 8 characters long.")
     
-    context = {
-        "post": post
-    }
-    return render(request, "forum/delete.html", context)
+    if username == password:
+        return (False, "Username and password are too similar.")
+    
+    return (True, "")
+
+def create_user(request):
+    username = request.POST.get("username")
+    password1 = request.POST.get("password1")
+    password2 = request.POST.get("password2")
+    
+    password_valid, msg = _validate_password(username, password1, password2)
+    if not password_valid:
+        messages.error(request, msg)
+        return redirect("forum:register")
+    
+    try:
+        user = User.objects.create_user(username=username, password=password1)
+        login(request, user)
+        return redirect("forum:index")
+    except IntegrityError:
+        messages.error(request, "Username already exists.")
+        return redirect("forum:register")
+
+def login_view(request):
+    return render(request, "forum/login.html")
+
+def auth_user(request):
+    username = request.POST.get("username")
+    password = request.POST.get("password")
+
+    if not username or not password:
+        messages.error(request, "Please provide a username or password.")
+        return redirect("forum:login")
+
+    user = authenticate(request, username=username, password=password)
+    if user is not None:
+        login(request, user)
+        return redirect("forum:index")
+
+    messages.error(request, "Incorrect credentials.")
+    return redirect("forum:login")
+
+def logout_user(request):
+    logout(request)
+    return redirect("forum:index")
+
+def manage_account(request):
+    if not request.user.is_authenticated:
+        messages.error(request, "You must be logged in to do that.")
+        return redirect("forum:index")
+    
+    return render(request, "forum/account.html")
+
+def change_password(request):
+    if not request.user.is_authenticated:
+        messages.error(request, "You must be logged in to do that.")
+        return redirect("forum:index")
+    
+    username = request.user.username
+    password1 = request.POST.get("password1")
+    password2 = request.POST.get("password2")
+
+    password_valid, msg = _validate_password(username, password1, password2)
+    if not password_valid:
+        messages.error(request, msg)
+        return redirect("forum:account")
+    
+    if request.user.check_password(password1):
+        messages.error(request, "New password cannot be the same as old password.")
+        return redirect("forum:account")
+
+#   A07:2021 CWE-620 Unverified Password Change
+#   Fix: require and validate old password
+
+#    old_password = request.POST.get("old_password")
+#    if not request.user.check_password(old_password):
+#        messages.error(request, "Incorrect password.")
+#        return redirect("forum:account")
+
+    request.user.set_password(password1)
+    request.user.save()
+    
+    logout(request)
+    messages.success(request, "Your password was changed.")
+
+    return redirect("forum:login")
 
 
 # A02:2021 CWE-261 Weak Encoding for Password
