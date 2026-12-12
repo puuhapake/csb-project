@@ -1,5 +1,6 @@
 from django.shortcuts import get_object_or_404, get_list_or_404, redirect, render
-from django.views.decorators.csrf import csrf_exempt, require_POST
+from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_POST
 from django.contrib import messages
 from django.contrib.auth import logout, authenticate, login
 from django.contrib.auth.models import User
@@ -45,6 +46,7 @@ def view_post(request, post_id):
 
     return render(request, "forum/post.html", context)
 
+@require_POST
 def create_post(request):
     content = request.POST.get("content")
     if not content:
@@ -88,6 +90,7 @@ def _validate_password(username, password, password2):
     
     return (True, "")
 
+@require_POST
 def create_user(request):
     username = request.POST.get("username")
     password1 = request.POST.get("password1")
@@ -109,6 +112,7 @@ def create_user(request):
 def login_view(request):
     return render(request, "forum/login.html")
 
+@require_POST
 def auth_user(request):
     username = request.POST.get("username")
     password = request.POST.get("password")
@@ -125,7 +129,6 @@ def auth_user(request):
     messages.error(request, "Incorrect credentials.")
     return redirect("forum:login")
 
-@require_POST
 def logout_user(request):
     logout(request)
     return redirect("forum:index")
@@ -137,6 +140,7 @@ def manage_account(request):
     
     return render(request, "forum/account.html")
 
+@require_POST
 def change_password(request):
     if not request.user.is_authenticated:
         messages.error(request, "You must be logged in to do that.")
