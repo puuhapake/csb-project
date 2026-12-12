@@ -58,3 +58,4 @@ media/
 *.pyc
 *.db
 *.pid
+tree.txt
