@@ -8,11 +8,11 @@
   <h3>Change password</h3>
   <form action="{% url 'forum:change_password' %}" method="post">
     {% csrf_token %}
-    <!--
+
     <input type="password" name="old_password" id="old_password">
     <label for="old_password">Old password</label>
     <br />
-    -->
+
     
     <input type="password" name="password1" id="password1">
     <label for="password1">Password</label>

@@ -162,10 +162,10 @@ def change_password(request):
 #   A07:2021 CWE-620 Unverified Password Change
 #   Fix: require and validate old password
 
-#    old_password = request.POST.get("old_password")
-#    if not request.user.check_password(old_password):
-#        messages.error(request, "Incorrect password.")
-#        return redirect("forum:account")
+    old_password = request.POST.get("old_password")
+    if not request.user.check_password(old_password):
+        messages.error(request, "Incorrect password.")
+        return redirect("forum:account")
 
     request.user.set_password(password1)
     request.user.save()
@@ -176,8 +176,8 @@ def change_password(request):
     return redirect("forum:login")
 
 # CSRF - to fix, remove the exempt decorator and replace with require_POST.
-@csrf_exempt
-#@require_POST
+#@csrf_exempt
+@require_POST
 def delete_post(request, post_id):
     if not request.user.is_authenticated:
         raise PermissionDenied
@@ -187,8 +187,8 @@ def delete_post(request, post_id):
 #   A01:2021 CWE-639 Authorization Bypass Through User-Controlled Key
 #   Fix: check that the user owns the post on the backend
 
-#    if post.owner != request.user:
-#        raise PermissionDenied
+    if post.owner != request.user:
+        raise PermissionDenied
     
     post.delete()
     return redirect("forum:index")
