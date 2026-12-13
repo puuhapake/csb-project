@@ -24,14 +24,14 @@ SECRET_KEY = 'django-insecure-fd+d*!(g9mn9xbuv816kj5on&*$up!3ol+rsthictfubgvrdvp
 
 # SECURITY WARNING: don't run with debug turned on in production!
 # Fix CWE-209: set DEBUG = False. Also ensure ALLOWED_HOSTS is correctly populated.
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = [ 'localhost' ]
 
 
 PASSWORD_HASHERS = [
     # A02:2021 CWE-261 FIX
-    "django.contrib.auth.hashers.PBKDF2PasswordHasher",
+#    "django.contrib.auth.hashers.PBKDF2PasswordHasher",
     "forum.views.CustomHasher",
 ]
 
